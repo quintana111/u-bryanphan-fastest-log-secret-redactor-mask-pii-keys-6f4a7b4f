@@ -4,8 +4,8 @@ const KEY_RE = /(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g;
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const CARD_RE = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 
-const inputDir = "/input";
-const outputDir = "/output";
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 const names = fs.readdirSync(inputDir).filter((n) => n.endsWith(".in"));
 if (names.length !== 1) throw new Error("expected exactly one .in file in /input");
